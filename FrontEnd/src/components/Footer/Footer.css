@@ -23,8 +23,9 @@
 
 .footerTitle h5 {
   font-size: clamp(1.2rem, 2vw, 1.6rem);
-  font-family: "Exo 2";
+  font-family: "Exo 2", sans-serif;
   font-weight: 700;
+  margin: 0;
 }
 
 .footerTitle span {
@@ -41,44 +42,29 @@
   gap: 1.5rem;
 }
 
-.footerlinks {
+.footerlinks, .footerOficialData {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.footerlinks p {
+.footer-button {
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 700;
+  margin: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.footerlinks ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin-top: 0.25rem;
-}
-
-.footerlinks li {
-  list-style: none;
-  font-size: clamp(0.85rem, 1.3vw, 1rem);
-  opacity: 0.85;
-}
-
-.footerOficialData {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.footerOficialData p {
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  font-weight: 700;
+.footer-button:hover {
+  opacity: 0.7;
+  color: var(--primary-color); /* Asumiendo que usas esta variable en tu proyecto */
 }
 
 .footerOficialData span {
   font-size: clamp(0.85rem, 1.3vw, 1rem);
   opacity: 0.85;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 600px) {
@@ -87,9 +73,5 @@
     align-items: center;
     text-align: center;
     gap: 2rem;
-  }
-
-  .footerlinks ul {
-    align-items: center;
   }
 }

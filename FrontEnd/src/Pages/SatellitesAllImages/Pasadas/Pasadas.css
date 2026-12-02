@@ -18,6 +18,7 @@
   font-size: clamp(1.4rem, 2.5vw, 2rem);
   border-bottom: 2px solid var(--primary-color);
   padding-bottom: 0.25rem;
+  margin: 0;
 }
 
 .pasadasDataContainer {
@@ -28,21 +29,11 @@
   box-sizing: border-box;
 }
 
-.pasadasData {
+/* Modificado para absorber el layout que antes tenía .pasadasData */
+.leftContainer, .rightContainer {
   width: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(12px, 2vw, 25px);
   padding: 0 0.75rem;
   box-sizing: border-box;
-}
-
-.pasadasData h5 {
-  font-size: clamp(1.1rem, 1.8vw, 1.8rem);
-  border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 0.25rem;
-  text-align: center;
 }
 
 .leftContainer {
@@ -53,28 +44,13 @@
   border-left: 1px solid var(--primary-color);
 }
 
-.eachPasadaContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.eachPasadaContainer p {
-  font-size: clamp(0.78rem, 1.3vw, 1.25rem);
-  text-align: center;
-  word-break: break-word;
-  line-height: 1.5;
-  letter-spacing: normal;
-}
-
 @media (max-width: 850px) {
   .pasadasDataContainer {
     flex-direction: column;
     gap: 2rem;
   }
 
-  .pasadasData {
+  .leftContainer, .rightContainer {
     width: 100%;
     padding: 0;
   }

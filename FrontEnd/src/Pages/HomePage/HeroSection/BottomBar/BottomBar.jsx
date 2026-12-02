@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './BottomBar.css';
-import SatelitesModal from '../../../Modals/SatelitesModal/SatelitesModal';
+import SatelitesModal from '../../../../components/Modals/SatelitesModal/SatelitesModal';
 
 const BottomBar = () => {
   const [satelitesModalOpen, setSatelitesModalOpen] = useState(false);

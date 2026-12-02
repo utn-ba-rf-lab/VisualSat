@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import PasadasService from '../../services/pasadas.js'
+import PasadasService from '../services/pasadas.js';
 
 const PasadasContext = createContext(null);
 
@@ -41,7 +41,7 @@ export const PasadasProvider = ({ children }) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/pasadas`, {
         params: {
-          satelite: satelite
+          sat_id: satelite
         }
       });
       setPasadasSatelite(response.data);

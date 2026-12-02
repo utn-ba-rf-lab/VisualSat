@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
 import Footer from './components/Footer/Footer'
-import HomePage from './components/Pages/HomePage/HomePage'
-import Header from "./components/Home/Header/Header";
-import SatellitesAllImages from "./components/Pages/SatellitesAllImages/SatellitesAllImages";
+import HomePage from './Pages/HomePage/HomePage'
+import SatellitesAllImages from "./Pages/SatellitesAllImages/SatellitesAllImages";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop"
-import { PasadasProvider } from "./components/Context/PasadasContext";
+import Header from "./components/Header/Header";
+import { PasadasProvider } from "./Context/PasadasContext";
 
 function App() {
 
@@ -15,11 +15,11 @@ function App() {
       <PasadasProvider>
         <Header/>
         <Routes>
-          <Route path="/" element={<HomePage/>}/> // Página principal
-          <Route path="/sat/:satellitename" element={<SatellitesAllImages/>}/> // Informacion Satelite
+          <Route path="/" element={<HomePage/>}/>
+          <Route path="/sat/:satellitename" element={<SatellitesAllImages/>}/>
         </Routes>
+        <Footer/>
       </PasadasProvider>
-      <Footer/>
     </BrowserRouter>
   )
 }
