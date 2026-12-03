@@ -18,16 +18,72 @@
 .eachPasadaContainer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   width: 100%;
   font-weight: 400;
 }
 
-.eachPasadaContainer p {
+.eachPasadaContainer .message {
   font-size: clamp(0.78rem, 1.3vw, 1.25rem);
   text-align: center;
-  word-break: break-word;
-  line-height: 1.5;
-  letter-spacing: normal;
   margin: 0;
+}
+
+.pasada-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr; 
+  align-items: center;
+  font-size: clamp(0.78rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+  padding: 8px 12px;
+  
+  background-color: rgba(173, 34, 43, 0.05); /* Un fondo súper sutil usando tu color */
+  border-left: 4px solid var(--primary-color);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.pasada-row:hover {
+  background-color: rgba(173, 34, 43, 0.12); /* Efecto hover para interactividad */
+}
+
+/* Columna 1 */
+.pasada-time {
+  text-align: left;
+  /* Opcional: usar monospace ayuda a que las fechas/horas queden del mismo ancho */
+  font-family: monospace; 
+  font-size: 1.05em; 
+}
+
+/* Columna 2 */
+.pasada-name {
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Columna 3 */
+.pasada-elev {
+  text-align: right;
+}
+
+/* Etiqueta coloreada */
+.accent-label {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .pasada-row {
+    grid-template-columns: 1fr; /* Pasa a ser una sola columna hacia abajo */
+    text-align: center;
+    gap: 6px;
+    border-left: none;
+    border-top: 3px solid var(--primary-color);
+  }
+  
+  .pasada-time, .pasada-name, .pasada-elev {
+    text-align: center;
+  }
 }

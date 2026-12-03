@@ -16,6 +16,8 @@ const Pasadas = ({ satName, satId }) => {
             fetchPasadasPorSatelite(satId);
         }
     }, [satId, fetchPasadasPorSatelite]);
+    console.log(pasadasSatelite);
+    console.log(fetchPasadasPorSatelite);
 
     return (
         <div className="pasadasCointainer">

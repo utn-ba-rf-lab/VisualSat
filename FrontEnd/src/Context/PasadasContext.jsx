@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
 import PasadasService from '../services/pasadas.js';
 
 const PasadasContext = createContext(null);
@@ -10,20 +9,22 @@ export const PasadasProvider = ({ children }) => {
   const [sateliteActivo, setSateliteActivo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
   const fetchPasadas = useCallback(async (tipo = "proximas", sate_id = "") => {
-  
     setLoading(true);
     try {
-	  var pasadas;
-	  const params = (sate_id == "") ? {} : {sate_id: sate_id};
-	  if (tipo == "proximas") {
-	      pasadas = await PasadasService.obtenerPasadas(params);
-		  console.debug("Pasadas: ", pasadas)
-	  } else {
-	      pasadas = await PasadasService.obtenerPasadasAnteriores(params);
-		  console.debug("Pasadas: ", pasadas)
-	  }
-      setPasadas(pasadas);
+      let pasadasData;
+      const params = (sate_id === "") ? {} : { sate_id: sate_id };
+      
+      if (tipo === "proximas") {
+        pasadasData = await PasadasService.obtenerPasadas(params);
+        console.debug("Pasadas: ", pasadasData);
+      } else {
+        pasadasData = await PasadasService.obtenerPasadasAnteriores(params);
+        console.debug("Pasadas: ", pasadasData);
+      }
+      
+      setPasadas(pasadasData);
       setError(null);
     } catch (err) {
       console.error("Error al obtener pasadas:", err);
@@ -33,21 +34,20 @@ export const PasadasProvider = ({ children }) => {
     }
   }, []);
 
-  const fetchPasadasPorSatelite = useCallback(async (satelite) => {
-    if (!satelite) return;
+  const fetchPasadasPorSatelite = useCallback(async (sateliteId) => {
+    if (!sateliteId) return;
+    
     setLoading(true);
     setError(null);
-    setSateliteActivo(satelite);
+    setSateliteActivo(sateliteId);
+    
     try {
-      const response = await axios.get(`${API_BASE_URL}/pasadas`, {
-        params: {
-          sat_id: satelite
-        }
-      });
-      setPasadasSatelite(response.data);
-      return response.data;
+      const data = await PasadasService.obtenerPasadas({ sate_id: sateliteId });
+      
+      setPasadasSatelite(data);
+      return data;
     } catch (err) {
-      console.error(`Error al obtener pasadas para ${satelite}:`, err);
+      console.error(`Error al obtener pasadas para ${sateliteId}:`, err);
       setError(err);
       throw err;
     } finally {

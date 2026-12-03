@@ -7,20 +7,24 @@ const PasadasList = ({ title, pasadas, loading, error, emptyMessage }) => {
       <h5 className="text">{title}</h5>
       <div className="eachPasadaContainer">
         
-        {loading && <p className="text">Cargando pasadas...</p>}
+        {loading && <p className="text message">Cargando pasadas...</p>}
         
         {!loading && error && (
-          <p className="text error">Ocurrió un error al cargar las pasadas.</p>
+          <p className="text error message">Ocurrió un error al cargar las pasadas.</p>
         )}
         
         {!loading && !error && pasadas.length === 0 && (
-          <p className="text empty">{emptyMessage}</p>
+          <p className="text empty message">{emptyMessage}</p>
         )}
         
         {!loading && !error && pasadas.map((pasada, index) => (
-          <p key={pasada.id || index} className="text">
-            {pasada.aos} : {pasada.sate_name} Inclination: {pasada.elev_max}
-          </p>
+          <div key={pasada.id || index} className="pasada-row text">
+            <span className="pasada-time">{pasada.aos}</span>
+            <span className="pasada-name">{pasada.sate_name}</span>
+            <span className="pasada-elev">
+              <span className="accent-label">Inclination:</span> {pasada.elev_max}
+            </span>
+          </div>
         ))}
 
       </div>
