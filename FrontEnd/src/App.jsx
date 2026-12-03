@@ -16,7 +16,7 @@ function App() {
         <Header/>
         <Routes>
           <Route path="/" element={<HomePage/>}/>
-          <Route path="/sat/:satellitename" element={<SatellitesAllImages/>}/>
+          <Route path="/sat/:satId" element={<SatellitesAllImages/>}/>
         </Routes>
         <Footer/>
       </PasadasProvider>

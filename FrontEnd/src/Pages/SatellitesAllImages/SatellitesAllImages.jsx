@@ -6,14 +6,15 @@ import './SatellitesAllImages.css';
 import { satellites } from '../../data/satellites.js';
 
 const SatellitesAllImages = () => {
-  const { satellitename } = useParams();
-  const satData = satellites.find((sat) => sat.title === satellitename);
+  const { satId } = useParams();
+  const satData = satellites.find((sat) => sat.id == satId);
+  console.log(satId);
 
   return (
     <div className='satellitesAllImages'>
-        <h3 className='text'>{satellitename}</h3>
+        <h3 className='text'>{satData.title}</h3>
         
-        <Pasadas satName={satellitename} satId={satData?.id} />
+        <Pasadas satName={satData.title} satId={satId} />
         
         <SatGallery images={satData?.images} />
     </div>

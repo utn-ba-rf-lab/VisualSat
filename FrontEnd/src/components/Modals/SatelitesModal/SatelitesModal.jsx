@@ -92,7 +92,7 @@ const SatelitesModal = ({ isOpen, onClose }) => {
               {satelites.map((satelite) => (
                 <Link
                   key={satelite.sate_id}
-                  to={`/satelites/${satelite.sate_id}`}
+                  to={`/sat/${satelite.sate_id}`}
                   className="sateliteGridItem"
                   onClick={onClose}
                 >

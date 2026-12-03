@@ -11,7 +11,7 @@ const SatelliteSection = ({satellite}) => {
         <div className='satelliteSection'>
             <SatelliteTitle key={satellite.id} title={satellite.title} subtitle={satellite.subtitle}/>
             <Sat_gallery key={satellite.id} images={satellite.images}/>
-            <button className='bottomSat' key={satellite.id} onClick={() => navigate(`/sat/${satellite.title}`)}>View All</button>
+            <button className='bottomSat' key={satellite.id} onClick={() => navigate(`/sat/${satellite.id}`)}>View All</button>
         </div>
     );
 };
